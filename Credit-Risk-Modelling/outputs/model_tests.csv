@@ -1,0 +1,6 @@
+Test,Result,Target,Pass
+Generalisation: 5-fold AUC spread,0.894 ± 0.0036,std < 0.01,PASS
+Overfitting: train minus test AUC,0.022,< 0.03,PASS
+Calibration: mean error by decile,1.3 points (Brier 0.084),< 3 points,PASS
+Stability: PSI train vs test,0.0031,< 0.1,PASS
+Fairness: gap in approval of good customers by age,3.1 points,documented,noted

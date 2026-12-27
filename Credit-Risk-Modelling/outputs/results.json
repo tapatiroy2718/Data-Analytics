@@ -1,0 +1,108 @@
+{
+  "models": [
+    {
+      "Features": "All features",
+      "Model": "Logistic regression",
+      "CV AUC": 0.871,
+      "CV std": 0.005,
+      "Test AUC": 0.872,
+      "PR-AUC": 0.705,
+      "KS": 0.606,
+      "Train-test gap": 0.001
+    },
+    {
+      "Features": "All features",
+      "Model": "Gradient boosting",
+      "CV AUC": 0.943,
+      "CV std": 0.002,
+      "Test AUC": 0.949,
+      "PR-AUC": 0.908,
+      "KS": 0.762,
+      "Train-test gap": 0.023
+    },
+    {
+      "Features": "No grade or rate",
+      "Model": "Logistic regression",
+      "CV AUC": 0.806,
+      "CV std": 0.004,
+      "Test AUC": 0.808,
+      "PR-AUC": 0.616,
+      "KS": 0.466,
+      "Train-test gap": -0.0
+    },
+    {
+      "Features": "No grade or rate",
+      "Model": "Gradient boosting",
+      "CV AUC": 0.895,
+      "CV std": 0.003,
+      "Test AUC": 0.904,
+      "PR-AUC": 0.82,
+      "KS": 0.638,
+      "Train-test gap": 0.029
+    },
+    {
+      "Features": "No grade, rate or age",
+      "Model": "Logistic regression",
+      "CV AUC": 0.806,
+      "CV std": 0.004,
+      "Test AUC": 0.808,
+      "PR-AUC": 0.616,
+      "KS": 0.466,
+      "Train-test gap": -0.0
+    },
+    {
+      "Features": "No grade, rate or age",
+      "Model": "Gradient boosting",
+      "CV AUC": 0.892,
+      "CV std": 0.004,
+      "Test AUC": 0.901,
+      "PR-AUC": 0.815,
+      "KS": 0.633,
+      "Train-test gap": 0.031
+    }
+  ],
+  "threshold": 0.16,
+  "recall": 83.1,
+  "precision": 51.7,
+  "cost_model": 355,
+  "cost_half": 511,
+  "cost_approve_all": 1094,
+  "bands": {
+    "approve": {
+      "share %": 64.8,
+      "default %": 5.7
+    },
+    "decline": {
+      "share %": 12.8,
+      "default %": 92.4
+    },
+    "review": {
+      "share %": 22.4,
+      "default %": 28.3
+    }
+  },
+  "final": {
+    "cv_auc": 0.894,
+    "test_auc": 0.901,
+    "pr_auc": 0.814,
+    "ks": 0.628,
+    "brier": 0.084,
+    "ece_pts": 1.3,
+    "psi": 0.0031,
+    "gap": 0.022
+  },
+  "fair_gap": 3.1,
+  "shap_top": {
+    "loan as a share of income": 0.859,
+    "annual income": 0.751,
+    "home ownership": 0.697,
+    "loan purpose": 0.416,
+    "previous default on file": 0.321,
+    "loan amount": 0.239,
+    "years in current employment": 0.154,
+    "length of credit history": 0.062,
+    "employment length not given": 0.012
+  },
+  "genai_checked": 100,
+  "genai_problems": 0
+}

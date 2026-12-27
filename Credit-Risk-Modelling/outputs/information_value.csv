@@ -1,0 +1,12 @@
+,IV
+length of credit history,0.004
+age,0.011
+years in current employment,0.067
+loan amount,0.086
+loan purpose,0.096
+previous default on file,0.164
+home ownership,0.375
+annual income,0.469
+interest rate,0.666
+loan as a share of income,0.871
+lender grade,0.879

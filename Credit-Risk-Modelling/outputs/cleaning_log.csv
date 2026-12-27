@@ -1,0 +1,6 @@
+Issue,Rows,Treatment
+Exact duplicate rows,165,removed
+Age over 100 or employment over 60 years,7,removed
+Missing employment length,887,"median in the pipeline, plus a flag"
+Missing interest rate,3094,"median of the same grade, in the pipeline"
+Rows left,32409,21.9% default
