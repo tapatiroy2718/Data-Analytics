@@ -1,0 +1,14 @@
+Step,Action,How_in_Excel,Result
+1,Import and set data types,"Power Query: dates = Date, Billing Amount = Decimal","55,500 rows x 15 columns"
+2,Check missing values,=COUNTBLANK() on every column,0 blanks
+3,Remove exact duplicates,Remove Rows > Remove Duplicates (all columns),"534 removed -> 54,966 rows"
+4,Flag near-duplicates (only Age differs),COUNTIFS on all columns except Age > 1,"4,966 flagged -> 50,000 unique admissions"
+5,Fix name casing,=PROPER(TRIM(Name)); then MD / PhD / DDS suffixes,"54,933 names corrected"
+6,Tidy hospital names,TRIM + remove stray commas / dangling 'and',"14,394 names tidied"
+7,Round money,"=ROUND(Billing,2)",2 decimals
+8,Flag negative bills as refunds,"=IF(Billing<0,1,0); Billing_Valid is blank for refunds","108 in raw, 106 after de-duplication"
+9,Validate dates,Count Discharge < Admission,0 violations
+10,Length of stay,=Discharge - Admission,"1-30 days, mean 15.5"
+11,Age groups and bill bands,=IFS(...),"6 age groups, 4 bill bands + Refund"
+12,Date parts,"=YEAR(), =MONTH(), =TEXT(date,""yyyy-mm"")",2019 and 2024 are partial years
+13,Validate categories,Pivot of distinct values,"6 conditions, 5 insurers, 3 admission types - all valid"
