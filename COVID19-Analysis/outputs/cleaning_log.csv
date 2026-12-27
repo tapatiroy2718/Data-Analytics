@@ -1,0 +1,8 @@
+Issue,Found,Treatment
+Provinces merged into countries,289 rows → 201,summed
+Rows that are not countries,5,"dropped for country analysis, kept in world totals"
+Negative daily cases (corrections),171 country-days (0.08%),set to 0
+Negative daily deaths (corrections),199 country-days,set to 0
+Deaths above cases at some point,"Korea, North, Sudan, United Kingdom",left out of fatality rankings
+Recovered series falls to zero,05 Aug 2021,"not used, so no 'active cases'"
+Countries without a population,none,left out of per-person rates

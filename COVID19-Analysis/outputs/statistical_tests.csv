@@ -1,0 +1,5 @@
+Hypothesis (H0),Test,Result,Effect,p,Verdict
+Fatality was the same in 2020 and 2022,Two-proportion z,2.27% vs 0.33%,ratio 6.9×,< 1e-300,Rejected
+County death rates are equal across states,Kruskal-Wallis,"H = 922, 3,097 counties",ε² = 0.29,5e-162,Rejected
+No trend: India Delta rise,Mann-Kendall + log-linear fit,+6.4% a day,doubled every 11 days,2e-61,Rejected
+No trend: India Delta fall,Mann-Kendall + log-linear fit,-4.7% a day,halved every 15 days,8e-60,Rejected

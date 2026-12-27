@@ -1,0 +1,60 @@
+{
+  "cases": 676570149,
+  "deaths": 6881802,
+  "cfr": 1.02,
+  "peak_cases": [
+    "2022-01-24",
+    3436897
+  ],
+  "peak_deaths": [
+    "2021-01-26",
+    14855
+  ],
+  "by_year": {
+    "2020": {
+      "cases": 83778622.0,
+      "deaths": 1901777.0,
+      "cfr": 2.27
+    },
+    "2021": {
+      "cases": 204949669.0,
+      "deaths": 3567242.0,
+      "cfr": 1.74
+    },
+    "2022": {
+      "cases": 371735501.0,
+      "deaths": 1224357.0,
+      "cfr": 0.33
+    },
+    "2023": {
+      "cases": 16106357.0,
+      "deaths": 188426.0,
+      "cfr": 1.17
+    }
+  },
+  "deaths_per_million_top": {
+    "Peru": 6658.0,
+    "Bulgaria": 5502.0,
+    "Hungary": 5048.0,
+    "Bosnia and Herzegovina": 4962.0,
+    "North Macedonia": 4638.0
+  },
+  "lags": {
+    "World, whole period": [
+      6,
+      0.19
+    ],
+    "India, Delta wave": [
+      13,
+      0.96
+    ],
+    "US, winter 2020-21": [
+      23,
+      0.96
+    ],
+    "US, Omicron": [
+      17,
+      0.9
+    ]
+  }
+}
