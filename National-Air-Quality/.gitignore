@@ -1,0 +1,4 @@
+data/city_hour.csv
+data/station_hour.csv
+__pycache__/
+~$*

@@ -1,0 +1,51 @@
+File,Rule,Check,Cells_or_rows,Action
+stations,C2,Duplicate StationId,0,None to remove
+stations,C9,Status blank,97,Written as 'Unknown'
+stations,C1,"City misspelled (Bhiwandi for Bhiwadi RJ003, Muzzaffarnagar UP021)",2,Spelling corrected
+city_day,C1,Dates that do not parse,0,Converted text to real dates
+city_day,C2,Duplicate City+Date,0,None to remove
+city_day,C3,Negative values,0,None to remove
+city_day,C3,AQI does not match its bucket,0,None to fix
+city_day,C4,Ahmedabad CO identical to NO (of 1400 CO readings),1317,All Ahmedabad CO blanked
+city_day,C6,PM2.5: same non-zero value 5+ days,30,Blanked (stuck sensor)
+city_day,C6,NO: same non-zero value 5+ days,8,Blanked (stuck sensor)
+city_day,C6,NO2: same non-zero value 5+ days,27,Blanked (stuck sensor)
+city_day,C5,NOx: exact 0 for 5+ days,656,"Blanked (sensor offline, not clean air)"
+city_day,C6,NOx: same non-zero value 5+ days,161,Blanked (stuck sensor)
+city_day,C6,NH3: same non-zero value 5+ days,26,Blanked (stuck sensor)
+city_day,C5,CO: exact 0 for 5+ days,2026,"Blanked (sensor offline, not clean air)"
+city_day,C6,CO: same non-zero value 5+ days,70,Blanked (stuck sensor)
+city_day,C6,O3: same non-zero value 5+ days,53,Blanked (stuck sensor)
+city_day,C5,Benzene: exact 0 for 5+ days,3275,"Blanked (sensor offline, not clean air)"
+city_day,C6,Benzene: same non-zero value 5+ days,470,Blanked (stuck sensor)
+city_day,C5,Toluene: exact 0 for 5+ days,2493,"Blanked (sensor offline, not clean air)"
+city_day,C6,Toluene: same non-zero value 5+ days,291,Blanked (stuck sensor)
+city_day,C5,Xylene: exact 0 for 5+ days,1582,"Blanked (sensor offline, not clean air)"
+city_day,C6,Xylene: same non-zero value 5+ days,369,Blanked (stuck sensor)
+city_day,C7,PM2.5 larger than PM10,256,"Flagged in PM_flag, values kept"
+city_day,C8,AQI above 500,543,Original kept in AQI; capped copy in AQI_clean
+city_day,C9,AQI blank,4681,"Left blank, never filled"
+station_day,C1,Dates that do not parse,0,Converted text to real dates
+station_day,C2,Duplicate StationId+Date,0,None to remove
+station_day,C3,Negative values,0,None to remove
+station_day,C3,AQI does not match its bucket,0,None to fix
+station_day,C4,Ahmedabad CO identical to NO (of 1400 CO readings),1317,All Ahmedabad CO blanked
+station_day,C6,PM2.5: same non-zero value 5+ days,36,Blanked (stuck sensor)
+station_day,C6,NO: same non-zero value 5+ days,53,Blanked (stuck sensor)
+station_day,C6,NO2: same non-zero value 5+ days,142,Blanked (stuck sensor)
+station_day,C5,NOx: exact 0 for 5+ days,4471,"Blanked (sensor offline, not clean air)"
+station_day,C6,NOx: same non-zero value 5+ days,1117,Blanked (stuck sensor)
+station_day,C6,NH3: same non-zero value 5+ days,138,Blanked (stuck sensor)
+station_day,C5,CO: exact 0 for 5+ days,6715,"Blanked (sensor offline, not clean air)"
+station_day,C6,CO: same non-zero value 5+ days,346,Blanked (stuck sensor)
+station_day,C6,SO2: same non-zero value 5+ days,27,Blanked (stuck sensor)
+station_day,C6,O3: same non-zero value 5+ days,68,Blanked (stuck sensor)
+station_day,C5,Benzene: exact 0 for 5+ days,11135,"Blanked (sensor offline, not clean air)"
+station_day,C6,Benzene: same non-zero value 5+ days,1139,Blanked (stuck sensor)
+station_day,C5,Toluene: exact 0 for 5+ days,9283,"Blanked (sensor offline, not clean air)"
+station_day,C6,Toluene: same non-zero value 5+ days,684,Blanked (stuck sensor)
+station_day,C5,Xylene: exact 0 for 5+ days,5307,"Blanked (sensor offline, not clean air)"
+station_day,C6,Xylene: same non-zero value 5+ days,429,Blanked (stuck sensor)
+station_day,C7,PM2.5 larger than PM10,283,"Flagged in PM_flag, values kept"
+station_day,C8,AQI above 500,1883,Original kept in AQI; capped copy in AQI_clean
+station_day,C9,AQI blank,21010,"Left blank, never filled"

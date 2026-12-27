@@ -1,0 +1,26 @@
+StationId,StationName,City,mean,count
+DL034,"Sirifort, Delhi - CPCB",Delhi,423.3,57
+DL002,"Anand Vihar, Delhi - DPCC",Delhi,419.5,552
+DL033,"Shadipur, Delhi - CPCB",Delhi,364.7,76
+GJ001,"Maninagar, Ahmedabad - GPCB",Ahmedabad,310.7,380
+DL028,"Punjabi Bagh, Delhi - DPCC",Delhi,307.3,520
+DL013,"IHBAS, Dilshad Garden, Delhi - CPCB",Delhi,290.2,292
+BR007,"IGSC Planetarium Complex, Patna - BSPCB",Patna,271.6,412
+DL007,"CRRI Mathura Road, Delhi - IMD",Delhi,267.7,215
+DL031,"R K Puram, Delhi - DPCC",Delhi,267.3,598
+DL021,"NSIT Dwarka, Delhi - CPCB",Delhi,262.9,490
+UP014,"Lalbagh, Lucknow - CPCB",Lucknow,238.6,582
+HR014,"Vikas Sadan, Gurugram - HSPCB",Gurugram,226.7,237
+DL019,"Mandir Marg, Delhi - DPCC",Delhi,223.2,415
+UP012,"Central School, Lucknow - CPCB",Lucknow,213.1,573
+TG005,"Sanathnagar, Hyderabad - TSPCB",Hyderabad,160.2,470
+TN003,"Manali, Chennai - CPCB",Chennai,149.2,483
+TN001,"Alandur Bus Depot, Chennai - CPCB",Chennai,143.8,566
+TN004,"Velachery Res. Area, Chennai - CPCB",Chennai,132.1,454
+KA005,"City Railway Station, Bengaluru - KSPCB",Bengaluru,118.7,267
+KA009,"Peenya, Bengaluru - CPCB",Bengaluru,118.6,535
+KA003,"BWSSB Kadabesanahalli, Bengaluru - CPCB",Bengaluru,114.4,511
+TG006,"Zoo Park, Hyderabad - TSPCB",Hyderabad,104.8,248
+AP005,"GVM Corporation, Visakhapatnam - APPCB",Visakhapatnam,104.0,167
+TG004,"IDA Pashamylaram, Hyderabad - TSPCB",Hyderabad,102.9,113
+KA010,"Sanegurava Halli, Bengaluru - KSPCB",Bengaluru,93.2,223
