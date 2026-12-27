@@ -1,0 +1,6 @@
+Hypothesis (H0),Test,Result,p,Effect,Verdict
+Scoring is the same in S1-4 and S5-10,Welch t,61.9 vs 68.4 points,2.0e-16,d = 0.61,Rejected: scoring rose
+Home teams win 50% of decisive games,Binomial,46.7% of 336,0.252,95% CI 41.3 to 52.2%,Not rejected
+Teams do as well away as at home,"Wilcoxon, within team-season",-2.7 points at home,0.366,95% CI -8.4 to 3.1,Not rejected
+Match totals are normal,Shapiro-Wilk,W = 0.988,1.4e-07,skew 0.44,Rejected: mild right skew
+Tie rate is the same every season,Chi-square,χ² = 3.2,0.956,,Not rejected

@@ -1,0 +1,61 @@
+{
+  "close_pct": 34.0,
+  "ties": 101,
+  "top2_share": 67.8,
+  "top2_win_vs_loss": [
+    66.4,
+    69.4,
+    1.5420175756856827e-05
+  ],
+  "home": {
+    "n": 336,
+    "rate": 46.7,
+    "ci": [
+      41.3,
+      52.2
+    ],
+    "p": 0.252,
+    "within_team_diff": -2.7,
+    "within_ci": [
+      -8.4,
+      3.1
+    ],
+    "within_p": 0.366,
+    "team_seasons": 80
+  },
+  "what_wins": {
+    "Points conceded per match": -0.57,
+    "All-outs conceded per match": -0.4,
+    "Super tackles per match": -0.2,
+    "Raid points per match": 0.2,
+    "Raid success %": 0.29,
+    "All-outs inflicted per match": 0.36,
+    "Points scored per match": 0.48,
+    "Tackle points per match": 0.5,
+    "Tackle success %": 0.66
+  },
+  "tackle_minus_raid_r": [
+    0.37,
+    0.05,
+    0.68
+  ],
+  "ols": {
+    "n": 48,
+    "tackle_per_sd": 11.2,
+    "raid_per_sd": 5.4,
+    "tackle_ci": [
+      7.9,
+      14.6
+    ],
+    "raid_ci": [
+      2.0,
+      8.7
+    ],
+    "r2": 0.55,
+    "p": {
+      "const": 0.0,
+      "tackle": 0.0,
+      "raid": 0.0023
+    }
+  }
+}

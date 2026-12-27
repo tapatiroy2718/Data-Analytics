@@ -1,0 +1,7 @@
+Issue,Found,Result
+Team names,14 spellings,12 franchises
+Venue names,43 spellings,19 distinct locations
+Venue missing,16 matches,labelled Not recorded and left out of the home test
+Team statistics,12 all-season summary rows,removed
+Successful raids stored as '13200%',840 rows,divided by 100; rate matches the stated one within 1 point in 100.0% of rows
+Missing player role,"4,771 rows (35%)",291 left as Unknown after a lookup by player ID
