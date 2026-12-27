@@ -1,0 +1,9 @@
+Test,Result
+Revenue = R$13.59M and equals the raw file,PASS
+"Orders = 99,441, one row each",PASS
+Joining the dimensions does not multiply rows,PASS
+"Category totals add up, including 'unknown'",PASS
+"Late % uses 96,470 delivered orders",PASS
+"Real customers = 96,096",PASS
+Flat table keeps revenue and order count,PASS
+Flat table keeps the average review,PASS

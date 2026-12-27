@@ -1,0 +1,105 @@
+{
+  "revenue_m": 13.59,
+  "freight_m": 2.25,
+  "orders": 99441,
+  "aov_with_items": 137.8,
+  "aov_median": 86.9,
+  "aov_all_orders": 136.7,
+  "growth_jan_aug": 2.37,
+  "h2018": {
+    "orders_jan": 7269,
+    "orders_aug": 6512,
+    "revenue_first4": 944,
+    "revenue_last4": 903
+  },
+  "categories": {
+    "health beauty": 1.26,
+    "watches gifts": 1.21,
+    "bed bath table": 1.04,
+    "sports leisure": 0.99,
+    "computers accessories": 0.91
+  },
+  "state_share": {
+    "SP": 38.3,
+    "RJ": 13.4,
+    "MG": 11.7
+  },
+  "repeat_rate": 3.1,
+  "payment_records": {
+    "credit_card": 73.9,
+    "boleto": 19.0,
+    "voucher": 5.6,
+    "debit_card": 1.5,
+    "not_defined": 0.0
+  },
+  "card_installments": 3.5,
+  "delivery_mean": 12.1,
+  "delivery_median": 10,
+  "late_pct": 6.8,
+  "cancel_pct": 1.2,
+  "review_late_vs_ontime": [
+    2.27,
+    4.29
+  ],
+  "low_star": [
+    62,
+    9
+  ],
+  "share_of_1_2_star_from_late": 32.5,
+  "slowest": {
+    "RR": {
+      "Days": 29.0,
+      "Late": 12.2
+    },
+    "AP": {
+      "Days": 26.7,
+      "Late": 3.0
+    },
+    "AM": {
+      "Days": 26.0,
+      "Late": 2.8
+    }
+  },
+  "latest": {
+    "AL": {
+      "Days": 24.0,
+      "Late": 21.4,
+      "Orders": 397
+    },
+    "MA": {
+      "Days": 21.1,
+      "Late": 17.4,
+      "Orders": 717
+    },
+    "SE": {
+      "Days": 21.0,
+      "Late": 15.2,
+      "Orders": 335
+    },
+    "PI": {
+      "Days": 19.0,
+      "Late": 13.9,
+      "Orders": 476
+    },
+    "CE": {
+      "Days": 20.8,
+      "Late": 13.8,
+      "Orders": 1279
+    }
+  },
+  "late_orders_top": {
+    "SP": 27.9,
+    "RJ": 22.9,
+    "MG": 7.9
+  },
+  "top10pct_sellers": 67.5,
+  "risk_sellers": [
+    18,
+    455
+  ],
+  "late_worst_months": {
+    "2018-03": 19.0,
+    "2018-02": 14.1,
+    "2017-11": 12.4
+  }
+}

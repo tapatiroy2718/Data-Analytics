@@ -1,0 +1,98 @@
+-- Item prices, without freight.
+Revenue =
+SUM(OrderItems[Price])
+
+-- Same as Revenue, shown in thousands.
+Revenue (thousand) =
+SUM(OrderItems[Price])
+
+-- Delivery charges.
+Freight =
+SUM(OrderItems[Freight])
+
+-- One row per order, so no double counting.
+Orders =
+COUNTROWS(Orders)
+
+-- Revenue per order that has at least one item. 775 orders have none.
+AOV =
+DIVIDE([Revenue], DISTINCTCOUNT(OrderItems[OrderKey]))
+
+-- Revenue one month earlier.
+Revenue PM =
+CALCULATE([Revenue], DATEADD('Calendar'[Date], -1, MONTH))
+
+-- Growth on the month before.
+Revenue MoM % =
+DIVIDE([Revenue] - [Revenue PM], [Revenue PM])
+
+-- Real people. The source file gives each order its own customer_id, so that must not be counted.
+Customers =
+DISTINCTCOUNT(Orders[CustomerKey])
+
+-- People with more than one order in the whole period.
+Repeat customers =
+CALCULATE([Customers], Orders[CustomerType] = "Repeat")
+
+-- Share of customers who ordered more than once.
+Repeat rate =
+DIVIDE([Repeat customers], [Customers])
+
+-- Share of orders within the current filters.
+Order share % =
+DIVIDE([Orders], CALCULATE([Orders], ALLSELECTED(Orders[PaymentType], Orders[Installments])))
+
+-- Credit card orders only.
+Average installments =
+CALCULATE(AVERAGE(Orders[Installments]), Orders[PaymentType] = "credit card")
+
+-- Cancelled or unavailable orders.
+Cancelled % =
+DIVIDE(CALCULATE([Orders], Orders[Status] IN {"canceled", "unavailable"}), [Orders])
+
+-- Delivered orders that have a delivery date.
+Delivered orders =
+CALCULATE([Orders], Orders[IsDelivered] = 1)
+
+-- From purchase to delivery.
+Average delivery days =
+CALCULATE(AVERAGE(Orders[DeliveryDays]), Orders[IsDelivered] = 1)
+
+-- Delivered after the estimated date, as a share of delivered orders.
+Late % =
+DIVIDE(CALCULATE([Orders], Orders[IsLate] = 1), [Delivered orders])
+
+-- One score per order, 1 to 5.
+Average review =
+AVERAGE(Orders[ReviewScore])
+
+-- Average review of late orders.
+Review when late =
+CALCULATE([Average review], Orders[DeliveryStatus] = "Late")
+
+-- Average review of orders that arrived on time.
+Review when on time =
+CALCULATE([Average review], Orders[DeliveryStatus] = "On time")
+
+-- Share of reviewed orders with 1 or 2 stars.
+1-2 star % =
+DIVIDE(CALCULATE([Orders], KEEPFILTERS(Orders[ReviewScore] <= 2 && NOT ISBLANK(Orders[ReviewScore]))), CALCULATE([Orders], KEEPFILTERS(NOT ISBLANK(Orders[ReviewScore]))))
+
+-- Sellers with at least one item sold.
+Active sellers =
+DISTINCTCOUNT(OrderItems[SellerKey])
+
+-- Orders that include an item from the seller.
+Seller orders =
+DISTINCTCOUNT(OrderItems[OrderKey])
+
+-- Share of revenue earned by the largest 10% of sellers.
+Top 10% seller share =
+VAR t = ADDCOLUMNS(VALUES(Sellers[SellerKey]), "@rev", [Revenue])
+VAR s = FILTER(t, NOT ISBLANK([@rev]))
+VAR n = INT(COUNTROWS(s) * 0.1)
+RETURN DIVIDE(SUMX(TOPN(n, s, [@rev], DESC), [@rev]), [Revenue])
+
+-- More than 50 orders and an average review under 3.5.
+Sellers to review =
+COUNTROWS(FILTER(VALUES(Sellers[SellerKey]), [Seller orders] > 50 && [Average review] < 3.5))

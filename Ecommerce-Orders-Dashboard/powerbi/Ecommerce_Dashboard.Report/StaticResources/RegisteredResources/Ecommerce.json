@@ -1,0 +1,22 @@
+{
+  "name": "Ecommerce.json",
+  "dataColors": [
+    "#257DE0",
+    "#F47230",
+    "#00B894",
+    "#F2A600",
+    "#EE7FAC",
+    "#008A17",
+    "#6A4CE2",
+    "#EC4647"
+  ],
+  "good": "#0AAC23",
+  "neutral": "#F2A600",
+  "bad": "#EC4647",
+  "maximum": "#0E3D7E",
+  "center": "#EFEFEF",
+  "minimum": "#CCE3FD",
+  "foreground": "#191919",
+  "background": "#FFFFFF",
+  "tableAccent": "#257DE0"
+}

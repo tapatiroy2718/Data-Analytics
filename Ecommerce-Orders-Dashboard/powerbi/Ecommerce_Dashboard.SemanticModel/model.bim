@@ -1,0 +1,697 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "kind": "m",
+        "description": "Where the CSV files are read from. Point it at another address if you move the data.",
+        "lineageTag": "f11cb3bf-c4b2-54a5-8f62-2434795796cf",
+        "expression": "\"https://raw.githubusercontent.com/tapatiroy2718/Ecommerce-Orders-Dashboard/main/data_model/\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "name": "OrderItems",
+        "lineageTag": "b2218eb2-f47d-5ea5-bbb0-f9b1db67f88c",
+        "columns": [
+          {
+            "name": "OrderKey",
+            "dataType": "int64",
+            "sourceColumn": "OrderKey",
+            "summarizeBy": "none",
+            "lineageTag": "4e753d7e-5902-52fc-80dc-5dbce48797d0",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "ItemNo",
+            "dataType": "int64",
+            "sourceColumn": "ItemNo",
+            "summarizeBy": "none",
+            "lineageTag": "8156d8dd-63d0-5c66-aebf-a7c67e64119a",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "ProductKey",
+            "dataType": "int64",
+            "sourceColumn": "ProductKey",
+            "summarizeBy": "none",
+            "lineageTag": "e2725215-caef-52e7-a4ae-fe90e1b9feb9",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "SellerKey",
+            "dataType": "int64",
+            "sourceColumn": "SellerKey",
+            "summarizeBy": "none",
+            "lineageTag": "961b5f30-ea61-59d8-bc35-e8ca44834560",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "Price",
+            "dataType": "double",
+            "sourceColumn": "Price",
+            "summarizeBy": "none",
+            "lineageTag": "00db90fd-3a5d-58c3-a7e3-c8f486a54c71",
+            "formatString": "#,0.00",
+            "isHidden": true
+          },
+          {
+            "name": "Freight",
+            "dataType": "double",
+            "sourceColumn": "Freight",
+            "summarizeBy": "none",
+            "lineageTag": "e7ea1238-64d3-575f-b6c3-4861eb33a9fb",
+            "formatString": "#,0.00",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "OrderItems",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Web.Contents(DataFolder & \"OrderItems.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Kept = Table.SelectColumns(Headers, {\"OrderKey\", \"ItemNo\", \"ProductKey\", \"SellerKey\", \"Price\", \"Freight\"}),",
+                "    Typed = Table.TransformColumnTypes(Kept, {{\"OrderKey\", Int64.Type}, {\"ItemNo\", Int64.Type}, {\"ProductKey\", Int64.Type}, {\"SellerKey\", Int64.Type}, {\"Price\", type number}, {\"Freight\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Orders",
+        "lineageTag": "b9758729-4e9c-5600-8497-11d72c97623f",
+        "columns": [
+          {
+            "name": "OrderKey",
+            "dataType": "int64",
+            "sourceColumn": "OrderKey",
+            "summarizeBy": "none",
+            "lineageTag": "4bbaaec8-5b31-5107-97b0-a24260d0a307",
+            "formatString": "0"
+          },
+          {
+            "name": "PurchaseDate",
+            "dataType": "dateTime",
+            "sourceColumn": "PurchaseDate",
+            "summarizeBy": "none",
+            "lineageTag": "9261d74e-f79e-5927-ae7b-49c6de049f4d",
+            "formatString": "yyyy-mm-dd",
+            "isHidden": true
+          },
+          {
+            "name": "Status",
+            "dataType": "string",
+            "sourceColumn": "Status",
+            "summarizeBy": "none",
+            "lineageTag": "a4a787b4-755c-5efa-a1ea-303bd89780f0"
+          },
+          {
+            "name": "CustomerKey",
+            "dataType": "int64",
+            "sourceColumn": "CustomerKey",
+            "summarizeBy": "none",
+            "lineageTag": "021574b3-4bf1-5abf-9a67-8e75ad8efa37",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "CustomerState",
+            "dataType": "string",
+            "sourceColumn": "CustomerState",
+            "summarizeBy": "none",
+            "lineageTag": "1d86d1a5-f22f-55b5-a5fa-8f6103d055f2"
+          },
+          {
+            "name": "CustomerCity",
+            "dataType": "string",
+            "sourceColumn": "CustomerCity",
+            "summarizeBy": "none",
+            "lineageTag": "9e5b33d2-7ca2-5101-81b2-25eb0c4c3426"
+          },
+          {
+            "name": "CustomerType",
+            "dataType": "string",
+            "sourceColumn": "CustomerType",
+            "summarizeBy": "none",
+            "lineageTag": "f83fd300-e461-5e08-a00b-673bcb4ac381"
+          },
+          {
+            "name": "PaymentType",
+            "dataType": "string",
+            "sourceColumn": "PaymentType",
+            "summarizeBy": "none",
+            "lineageTag": "506851b8-cf6f-5c3f-be68-434abe0dc7a1"
+          },
+          {
+            "name": "Installments",
+            "dataType": "int64",
+            "sourceColumn": "Installments",
+            "summarizeBy": "none",
+            "lineageTag": "f40a0e01-65b8-5d69-aa58-953488a82e5a",
+            "formatString": "0"
+          },
+          {
+            "name": "PaymentValue",
+            "dataType": "double",
+            "sourceColumn": "PaymentValue",
+            "summarizeBy": "none",
+            "lineageTag": "e19b17c9-4068-51e9-8bae-4e693254f9de",
+            "formatString": "#,0.00",
+            "isHidden": true
+          },
+          {
+            "name": "ReviewScore",
+            "dataType": "double",
+            "sourceColumn": "ReviewScore",
+            "summarizeBy": "none",
+            "lineageTag": "34615f2d-5ab0-564c-a0fe-d86da4d3931a",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "IsDelivered",
+            "dataType": "int64",
+            "sourceColumn": "IsDelivered",
+            "summarizeBy": "none",
+            "lineageTag": "5bc432ac-0040-5ec7-9dcd-31851c8d1be4",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "DeliveryDays",
+            "dataType": "int64",
+            "sourceColumn": "DeliveryDays",
+            "summarizeBy": "none",
+            "lineageTag": "13991588-b142-51e9-ad19-21f68d05d345",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "IsLate",
+            "dataType": "int64",
+            "sourceColumn": "IsLate",
+            "summarizeBy": "none",
+            "lineageTag": "40ac5020-a6cb-5e1f-b048-7e41e0a0f50c",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "DeliveryStatus",
+            "dataType": "string",
+            "sourceColumn": "DeliveryStatus",
+            "summarizeBy": "none",
+            "lineageTag": "3d37c4c3-ce39-523d-b2ea-a8933661de89"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Orders",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Web.Contents(DataFolder & \"Orders.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Kept = Table.SelectColumns(Headers, {\"OrderKey\", \"PurchaseDate\", \"Status\", \"CustomerKey\", \"CustomerState\", \"CustomerCity\", \"CustomerType\", \"PaymentType\", \"Installments\", \"PaymentValue\", \"ReviewScore\", \"IsDelivered\", \"DeliveryDays\", \"IsLate\", \"DeliveryStatus\"}),",
+                "    Typed = Table.TransformColumnTypes(Kept, {{\"OrderKey\", Int64.Type}, {\"PurchaseDate\", type date}, {\"Status\", type text}, {\"CustomerKey\", Int64.Type}, {\"CustomerState\", type text}, {\"CustomerCity\", type text}, {\"CustomerType\", type text}, {\"PaymentType\", type text}, {\"Installments\", Int64.Type}, {\"PaymentValue\", type number}, {\"ReviewScore\", type number}, {\"IsDelivered\", Int64.Type}, {\"DeliveryDays\", Int64.Type}, {\"IsLate\", Int64.Type}, {\"DeliveryStatus\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Products",
+        "lineageTag": "48dcb467-56d6-5b82-ad26-860754b461a7",
+        "columns": [
+          {
+            "name": "ProductKey",
+            "dataType": "int64",
+            "sourceColumn": "ProductKey",
+            "summarizeBy": "none",
+            "lineageTag": "2141e0b8-ceae-57d2-9b90-dd325adf8a34",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "Category",
+            "dataType": "string",
+            "sourceColumn": "Category",
+            "summarizeBy": "none",
+            "lineageTag": "2871b596-7344-5fb1-996a-19873e01dc96"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Products",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Web.Contents(DataFolder & \"Products.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Kept = Table.SelectColumns(Headers, {\"ProductKey\", \"Category\"}),",
+                "    Typed = Table.TransformColumnTypes(Kept, {{\"ProductKey\", Int64.Type}, {\"Category\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Sellers",
+        "lineageTag": "100f4cff-c248-5437-b753-22775ee6a686",
+        "columns": [
+          {
+            "name": "SellerKey",
+            "dataType": "int64",
+            "sourceColumn": "SellerKey",
+            "summarizeBy": "none",
+            "lineageTag": "d9ee7a59-1c2f-5177-972a-47b68421ebb3",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "Seller",
+            "dataType": "string",
+            "sourceColumn": "Seller",
+            "summarizeBy": "none",
+            "lineageTag": "35ce2290-a455-5057-ad37-c91eb144d531"
+          },
+          {
+            "name": "SellerState",
+            "dataType": "string",
+            "sourceColumn": "SellerState",
+            "summarizeBy": "none",
+            "lineageTag": "27d899fa-cab7-5654-b23c-92fa19818fbb"
+          },
+          {
+            "name": "SellerCity",
+            "dataType": "string",
+            "sourceColumn": "SellerCity",
+            "summarizeBy": "none",
+            "lineageTag": "6ec21d6e-fad4-564c-b84c-7290813d1bee"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sellers",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Web.Contents(DataFolder & \"Sellers.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Kept = Table.SelectColumns(Headers, {\"SellerKey\", \"Seller\", \"SellerState\", \"SellerCity\"}),",
+                "    Typed = Table.TransformColumnTypes(Kept, {{\"SellerKey\", Int64.Type}, {\"Seller\", type text}, {\"SellerState\", type text}, {\"SellerCity\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Calendar",
+        "lineageTag": "d6616019-65cf-5d1e-bce3-f5c0cfb72279",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "lineageTag": "eb9e97b3-2c68-5933-83ca-9e976559572c",
+            "formatString": "yyyy-mm-dd",
+            "isKey": true
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "summarizeBy": "none",
+            "lineageTag": "cad0de82-f40d-55c8-b1ac-63c419ffb223",
+            "formatString": "0"
+          },
+          {
+            "name": "MonthNo",
+            "dataType": "int64",
+            "sourceColumn": "MonthNo",
+            "summarizeBy": "none",
+            "lineageTag": "4c40e077-c0d9-5ccc-b2c8-1a2dd8b96fa3",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "summarizeBy": "none",
+            "lineageTag": "55fb6431-1d30-5e98-9018-c69ad690bd3a",
+            "sortByColumn": "MonthNo"
+          },
+          {
+            "name": "YearMonth",
+            "dataType": "string",
+            "sourceColumn": "YearMonth",
+            "summarizeBy": "none",
+            "lineageTag": "ff630c7e-a46a-50e6-9168-9ab559a0f063",
+            "sortByColumn": "YearMonthNo"
+          },
+          {
+            "name": "YearMonthNo",
+            "dataType": "int64",
+            "sourceColumn": "YearMonthNo",
+            "summarizeBy": "none",
+            "lineageTag": "ea00fc3c-394a-5967-a312-8b5881266f88",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "FullMonth",
+            "dataType": "string",
+            "sourceColumn": "FullMonth",
+            "summarizeBy": "none",
+            "lineageTag": "d78e2275-0f8d-521f-bb65-63dcdf939e0b"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Calendar",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Web.Contents(DataFolder & \"Calendar.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Kept = Table.SelectColumns(Headers, {\"Date\", \"Year\", \"MonthNo\", \"Month\", \"YearMonth\", \"YearMonthNo\", \"FullMonth\"}),",
+                "    Typed = Table.TransformColumnTypes(Kept, {{\"Date\", type date}, {\"Year\", Int64.Type}, {\"MonthNo\", Int64.Type}, {\"Month\", type text}, {\"YearMonth\", type text}, {\"YearMonthNo\", Int64.Type}, {\"FullMonth\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time"
+      },
+      {
+        "name": "Measures",
+        "lineageTag": "83a211a1-6219-5e07-882a-daca1883209b",
+        "columns": [
+          {
+            "name": "Column",
+            "dataType": "string",
+            "sourceColumn": "Column",
+            "isHidden": true,
+            "summarizeBy": "none",
+            "lineageTag": "d9470733-ffb4-5142-b168-05bca347a52b"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Measures",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [Column = text], {})",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Revenue",
+            "expression": "SUM(OrderItems[Price])",
+            "formatString": "\"R$\"#,0.00,,\"M\"",
+            "displayFolder": "1 Sales",
+            "description": "Item prices, without freight.",
+            "lineageTag": "4c7e4673-2fd2-52af-b515-e98fd4cf9cb8"
+          },
+          {
+            "name": "Revenue (thousand)",
+            "expression": "SUM(OrderItems[Price])",
+            "formatString": "\"R$\"#,0,\"k\"",
+            "displayFolder": "1 Sales",
+            "description": "Same as Revenue, shown in thousands.",
+            "lineageTag": "f6bb93b0-bcb4-5c8f-a629-d2a3952bfa82"
+          },
+          {
+            "name": "Freight",
+            "expression": "SUM(OrderItems[Freight])",
+            "formatString": "\"R$\"#,0.00,,\"M\"",
+            "displayFolder": "1 Sales",
+            "description": "Delivery charges.",
+            "lineageTag": "ee9812bc-1a42-5277-b19e-d7d78af9e13f"
+          },
+          {
+            "name": "Orders",
+            "expression": "COUNTROWS(Orders)",
+            "formatString": "#,0",
+            "displayFolder": "1 Sales",
+            "description": "One row per order, so no double counting.",
+            "lineageTag": "f30d14cc-3991-5ad0-ac48-cb5af6552505"
+          },
+          {
+            "name": "AOV",
+            "expression": "DIVIDE([Revenue], DISTINCTCOUNT(OrderItems[OrderKey]))",
+            "formatString": "\"R$\"#,0",
+            "displayFolder": "1 Sales",
+            "description": "Revenue per order that has at least one item. 775 orders have none.",
+            "lineageTag": "0d8af947-d673-5bb5-b81d-73ac9b9b5f0e"
+          },
+          {
+            "name": "Revenue PM",
+            "expression": "CALCULATE([Revenue], DATEADD('Calendar'[Date], -1, MONTH))",
+            "formatString": "\"R$\"#,0.00,,\"M\"",
+            "displayFolder": "1 Sales",
+            "description": "Revenue one month earlier.",
+            "lineageTag": "688a7fcc-dff4-5f39-bc1e-06e37a81f39c"
+          },
+          {
+            "name": "Revenue MoM %",
+            "expression": "DIVIDE([Revenue] - [Revenue PM], [Revenue PM])",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "1 Sales",
+            "description": "Growth on the month before.",
+            "lineageTag": "59d3c324-bffd-59b9-a96a-7f972abd7996"
+          },
+          {
+            "name": "Customers",
+            "expression": "DISTINCTCOUNT(Orders[CustomerKey])",
+            "formatString": "#,0",
+            "displayFolder": "2 Customers",
+            "description": "Real people. The source file gives each order its own customer_id, so that must not be counted.",
+            "lineageTag": "bc74ad5f-78eb-56e1-900b-0e881b8affd4"
+          },
+          {
+            "name": "Repeat customers",
+            "expression": "CALCULATE([Customers], Orders[CustomerType] = \"Repeat\")",
+            "formatString": "#,0",
+            "displayFolder": "2 Customers",
+            "description": "People with more than one order in the whole period.",
+            "lineageTag": "c90597e4-985f-58b4-a9bd-5086e0c5d646"
+          },
+          {
+            "name": "Repeat rate",
+            "expression": "DIVIDE([Repeat customers], [Customers])",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "2 Customers",
+            "description": "Share of customers who ordered more than once.",
+            "lineageTag": "8e24e20f-f858-5f41-b008-6bfe1f2caa1a"
+          },
+          {
+            "name": "Order share %",
+            "expression": "DIVIDE([Orders], CALCULATE([Orders], ALLSELECTED(Orders[PaymentType], Orders[Installments])))",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "2 Customers",
+            "description": "Share of orders within the current filters.",
+            "lineageTag": "507d703e-b205-5fe8-b6a8-339c139d73e7"
+          },
+          {
+            "name": "Average installments",
+            "expression": "CALCULATE(AVERAGE(Orders[Installments]), Orders[PaymentType] = \"credit card\")",
+            "formatString": "0.0",
+            "displayFolder": "2 Customers",
+            "description": "Credit card orders only.",
+            "lineageTag": "7d145ede-7e97-5e65-a1ce-83c2431546b5"
+          },
+          {
+            "name": "Cancelled %",
+            "expression": "DIVIDE(CALCULATE([Orders], Orders[Status] IN {\"canceled\", \"unavailable\"}), [Orders])",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "2 Customers",
+            "description": "Cancelled or unavailable orders.",
+            "lineageTag": "e5a86892-ab6f-59a4-8bed-8d1d799a954a"
+          },
+          {
+            "name": "Delivered orders",
+            "expression": "CALCULATE([Orders], Orders[IsDelivered] = 1)",
+            "formatString": "#,0",
+            "displayFolder": "3 Delivery",
+            "description": "Delivered orders that have a delivery date.",
+            "lineageTag": "c68d6b9f-090b-5f1d-a976-905051840aca"
+          },
+          {
+            "name": "Average delivery days",
+            "expression": "CALCULATE(AVERAGE(Orders[DeliveryDays]), Orders[IsDelivered] = 1)",
+            "formatString": "0.0",
+            "displayFolder": "3 Delivery",
+            "description": "From purchase to delivery.",
+            "lineageTag": "5e78e6bd-d2e9-5c32-9501-eff9d3de2825"
+          },
+          {
+            "name": "Late %",
+            "expression": "DIVIDE(CALCULATE([Orders], Orders[IsLate] = 1), [Delivered orders])",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "3 Delivery",
+            "description": "Delivered after the estimated date, as a share of delivered orders.",
+            "lineageTag": "eb3ec20a-2816-548d-9680-a0107d14aa40"
+          },
+          {
+            "name": "Average review",
+            "expression": "AVERAGE(Orders[ReviewScore])",
+            "formatString": "0.00",
+            "displayFolder": "3 Delivery",
+            "description": "One score per order, 1 to 5.",
+            "lineageTag": "65d602c5-f8f0-5dcc-8ceb-7f4e008db227"
+          },
+          {
+            "name": "Review when late",
+            "expression": "CALCULATE([Average review], Orders[DeliveryStatus] = \"Late\")",
+            "formatString": "0.00",
+            "displayFolder": "3 Delivery",
+            "description": "Average review of late orders.",
+            "lineageTag": "13aed2ac-f955-5da1-ac42-2b88d60d10ce"
+          },
+          {
+            "name": "Review when on time",
+            "expression": "CALCULATE([Average review], Orders[DeliveryStatus] = \"On time\")",
+            "formatString": "0.00",
+            "displayFolder": "3 Delivery",
+            "description": "Average review of orders that arrived on time.",
+            "lineageTag": "d316d54c-0ddf-5d52-988b-0716627ec4d5"
+          },
+          {
+            "name": "1-2 star %",
+            "expression": "DIVIDE(CALCULATE([Orders], KEEPFILTERS(Orders[ReviewScore] <= 2 && NOT ISBLANK(Orders[ReviewScore]))), CALCULATE([Orders], KEEPFILTERS(NOT ISBLANK(Orders[ReviewScore]))))",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "3 Delivery",
+            "description": "Share of reviewed orders with 1 or 2 stars.",
+            "lineageTag": "e5d7be98-8b71-594f-bfd5-a3a3ce4e1735"
+          },
+          {
+            "name": "Active sellers",
+            "expression": "DISTINCTCOUNT(OrderItems[SellerKey])",
+            "formatString": "#,0",
+            "displayFolder": "4 Sellers",
+            "description": "Sellers with at least one item sold.",
+            "lineageTag": "38289e88-cfac-59f5-9f84-b17c4f895b9b"
+          },
+          {
+            "name": "Seller orders",
+            "expression": "DISTINCTCOUNT(OrderItems[OrderKey])",
+            "formatString": "#,0",
+            "displayFolder": "4 Sellers",
+            "description": "Orders that include an item from the seller.",
+            "lineageTag": "3cc31919-f8c4-55fa-89ee-f5bd1af7909a"
+          },
+          {
+            "name": "Top 10% seller share",
+            "expression": [
+              "VAR t = ADDCOLUMNS(VALUES(Sellers[SellerKey]), \"@rev\", [Revenue])",
+              "VAR s = FILTER(t, NOT ISBLANK([@rev]))",
+              "VAR n = INT(COUNTROWS(s) * 0.1)",
+              "RETURN DIVIDE(SUMX(TOPN(n, s, [@rev], DESC), [@rev]), [Revenue])"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "4 Sellers",
+            "description": "Share of revenue earned by the largest 10% of sellers.",
+            "lineageTag": "ce5f8230-a7f2-55a6-b79c-993283ea6efd"
+          },
+          {
+            "name": "Sellers to review",
+            "expression": "COUNTROWS(FILTER(VALUES(Sellers[SellerKey]), [Seller orders] > 50 && [Average review] < 3.5))",
+            "formatString": "0",
+            "displayFolder": "4 Sellers",
+            "description": "More than 50 orders and an average review under 3.5.",
+            "lineageTag": "2f5a5abc-d3fc-5a65-ae18-9e7dcc416519"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "5fda261e-a9dd-5969-bae4-ce2469d07eb1",
+        "fromTable": "OrderItems",
+        "fromColumn": "OrderKey",
+        "toTable": "Orders",
+        "toColumn": "OrderKey",
+        "crossFilteringBehavior": "bothDirections"
+      },
+      {
+        "name": "4a6f3a26-2668-5882-ac4d-9be3ee4624a4",
+        "fromTable": "OrderItems",
+        "fromColumn": "ProductKey",
+        "toTable": "Products",
+        "toColumn": "ProductKey"
+      },
+      {
+        "name": "6ab34062-89cb-566a-9fab-b41b617d60e5",
+        "fromTable": "OrderItems",
+        "fromColumn": "SellerKey",
+        "toTable": "Sellers",
+        "toColumn": "SellerKey"
+      },
+      {
+        "name": "ec37ccd6-f0d7-56e2-96f1-41bdfc4070bc",
+        "fromTable": "Orders",
+        "fromColumn": "PurchaseDate",
+        "toTable": "Calendar",
+        "toColumn": "Date"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"DataFolder\", \"OrderItems\", \"Orders\", \"Products\", \"Sellers\", \"Calendar\", \"Measures\"]"
+      }
+    ]
+  }
+}
