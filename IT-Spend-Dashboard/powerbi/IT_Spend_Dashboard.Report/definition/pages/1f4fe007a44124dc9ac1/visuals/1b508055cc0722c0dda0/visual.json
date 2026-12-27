@@ -1,0 +1,112 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "1b508055cc0722c0dda0",
+  "position": {
+    "x": 24,
+    "y": 214,
+    "width": 610,
+    "height": 230,
+    "z": 9000,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "treemap",
+    "query": {
+      "queryState": {
+        "Group": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CostElement"
+                    }
+                  },
+                  "Property": "CostGroup"
+                }
+              },
+              "queryRef": "CostElement.CostGroup",
+              "nativeQueryRef": "CostGroup",
+              "active": true
+            }
+          ]
+        },
+        "Details": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CostElement"
+                    }
+                  },
+                  "Property": "CostSubGroup"
+                }
+              },
+              "queryRef": "CostElement.CostSubGroup",
+              "nativeQueryRef": "CostSubGroup"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Actual (real lines)"
+                }
+              },
+              "queryRef": "Measures.Actual (real lines)",
+              "nativeQueryRef": "Actual (real lines)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Actual by cost group and sub-group'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

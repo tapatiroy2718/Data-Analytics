@@ -1,0 +1,123 @@
+-- Actual spend. Always filters one scenario, because adding scenarios together is meaningless.
+Actual =
+CALCULATE(SUM(Fact[Value]), Scenario[Scenario] = "Actual")
+
+-- Plan spend. Always filters one scenario, because adding scenarios together is meaningless.
+Plan =
+CALCULATE(SUM(Fact[Value]), Scenario[Scenario] = "Plan")
+
+-- LE1 spend. Always filters one scenario, because adding scenarios together is meaningless.
+LE1 =
+CALCULATE(SUM(Fact[Value]), Scenario[Scenario] = "LE1")
+
+-- LE2 spend. Always filters one scenario, because adding scenarios together is meaningless.
+LE2 =
+CALCULATE(SUM(Fact[Value]), Scenario[Scenario] = "LE2")
+
+-- LE3 spend. Always filters one scenario, because adding scenarios together is meaningless.
+LE3 =
+CALCULATE(SUM(Fact[Value]), Scenario[Scenario] = "LE3")
+
+-- Actual minus plan, as reported.
+Variance =
+[Actual] - [Plan]
+
+-- Variance as a share of plan, as reported.
+Variance % =
+DIVIDE([Variance], [Plan])
+
+-- Actual without the Administrative placeholder.
+Actual (real lines) =
+CALCULATE([Actual], KEEPFILTERS(CostElement[LineType] <> "Placeholder"))
+
+-- Plan without the -$84.0M Administrative placeholder.
+Plan (real lines) =
+CALCULATE([Plan], KEEPFILTERS(CostElement[LineType] <> "Placeholder"))
+
+-- Variance once the placeholder is removed.
+Variance (real lines) =
+[Actual (real lines)] - [Plan (real lines)]
+
+-- Variance % once the placeholder is removed.
+Variance % (real lines) =
+DIVIDE([Variance (real lines)], [Plan (real lines)])
+
+-- The part of the plan with no actuals behind it.
+Placeholder in plan =
+[Plan] - [Plan (real lines)]
+
+-- Variance without the placeholder and without the internal transfer that nets to zero.
+Variance (no transfer) =
+CALCULATE([Variance (real lines)], KEEPFILTERS(CostElement[LineType] <> "Internal transfer"))
+
+-- Cost moved between VPs. Nets to zero in total.
+Internal transfer =
+CALCULATE([Actual], KEEPFILTERS(CostElement[LineType] = "Internal transfer"))
+
+-- VPs more than $50k over plan, without transfer or placeholder.
+VPs over plan =
+COUNTROWS(FILTER(VALUES(Department[VP]), [Variance (no transfer)] > 50000))
+
+-- VPs that spent money without a plan.
+VPs with no plan =
+COUNTROWS(FILTER(VALUES(Department[VP]), ABS([Plan] + 0) < 0.005 && ABS([Actual]) > 50))
+
+-- Text flag for tables.
+Over or under =
+IF(ISBLANK([Variance (real lines)]), BLANK(), IF([Variance (real lines)] > 0, "Over", "Under"))
+
+-- Actual from January to the selected month.
+Actual YTD =
+CALCULATE([Actual], FILTER(ALL('Date'), 'Date'[Year] = MAX('Date'[Year]) && 'Date'[Date] <= MAX('Date'[Date])))
+
+-- Plan from January to the selected month.
+Plan YTD =
+CALCULATE([Plan], FILTER(ALL('Date'), 'Date'[Year] = MAX('Date'[Year]) && 'Date'[Date] <= MAX('Date'[Date])))
+
+-- LE1 without the placeholder.
+LE1 (real lines) =
+CALCULATE([LE1], KEEPFILTERS(CostElement[LineType] <> "Placeholder"))
+
+-- Error of the whole-year total. Flattering, because 3 months were already known.
+LE1 full-year error % =
+DIVIDE([LE1] - [Actual], [Actual])
+
+-- Average error by IT area and month, only for the months after month 3, which LE1 had to predict.
+LE1 error % in predicted months =
+AVERAGEX(
+    FILTER(CROSSJOIN(VALUES(ITArea[ITArea]), VALUES('Date'[MonthNo])), 'Date'[MonthNo] > 3),
+    VAR a = [Actual (real lines)]
+    RETURN DIVIDE(ABS([LE1 (real lines)] - a), ABS(a))
+)
+
+-- LE2 without the placeholder.
+LE2 (real lines) =
+CALCULATE([LE2], KEEPFILTERS(CostElement[LineType] <> "Placeholder"))
+
+-- Error of the whole-year total. Flattering, because 9 months were already known.
+LE2 full-year error % =
+DIVIDE([LE2] - [Actual], [Actual])
+
+-- Average error by IT area and month, only for the months after month 9, which LE2 had to predict.
+LE2 error % in predicted months =
+AVERAGEX(
+    FILTER(CROSSJOIN(VALUES(ITArea[ITArea]), VALUES('Date'[MonthNo])), 'Date'[MonthNo] > 9),
+    VAR a = [Actual (real lines)]
+    RETURN DIVIDE(ABS([LE2 (real lines)] - a), ABS(a))
+)
+
+-- LE3 without the placeholder.
+LE3 (real lines) =
+CALCULATE([LE3], KEEPFILTERS(CostElement[LineType] <> "Placeholder"))
+
+-- Error of the whole-year total. Flattering, because 6 months were already known.
+LE3 full-year error % =
+DIVIDE([LE3] - [Actual], [Actual])
+
+-- Average error by IT area and month, only for the months after month 6, which LE3 had to predict.
+LE3 error % in predicted months =
+AVERAGEX(
+    FILTER(CROSSJOIN(VALUES(ITArea[ITArea]), VALUES('Date'[MonthNo])), 'Date'[MonthNo] > 6),
+    VAR a = [Actual (real lines)]
+    RETURN DIVIDE(ABS([LE3 (real lines)] - a), ABS(a))
+)

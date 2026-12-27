@@ -1,0 +1,5 @@
+Forecast,Months already known,Full-year error %,Average error % in predicted months,December error %
+Plan,0,-5.5,16.7,-23.3
+LE1,3,-5.7,15.5,-16.6
+LE3,6,1.0,18.5,-21.3
+LE2,9,-0.1,16.6,-16.6

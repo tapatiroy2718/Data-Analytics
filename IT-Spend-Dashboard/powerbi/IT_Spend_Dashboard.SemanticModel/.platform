@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "IT_Spend_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7cf18ec4-e2a2-52d1-a952-2e107306a84b"
+  }
+}

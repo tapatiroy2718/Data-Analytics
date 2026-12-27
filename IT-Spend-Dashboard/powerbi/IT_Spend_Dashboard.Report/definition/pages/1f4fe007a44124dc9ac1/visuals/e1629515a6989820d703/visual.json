@@ -1,0 +1,120 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "e1629515a6989820d703",
+  "position": {
+    "x": 646,
+    "y": 214,
+    "width": 610,
+    "height": 230,
+    "z": 10000,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "decompositionTreeVisual",
+    "query": {
+      "queryState": {
+        "Analyze": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Variance (real lines)"
+                }
+              },
+              "queryRef": "Measures.Variance (real lines)",
+              "nativeQueryRef": "Variance (real lines)"
+            }
+          ]
+        },
+        "ExplainBy": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ITArea"
+                    }
+                  },
+                  "Property": "ITArea"
+                }
+              },
+              "queryRef": "ITArea.ITArea",
+              "nativeQueryRef": "ITArea"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ITArea"
+                    }
+                  },
+                  "Property": "ITSubArea"
+                }
+              },
+              "queryRef": "ITArea.ITSubArea",
+              "nativeQueryRef": "ITSubArea"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CostElement"
+                    }
+                  },
+                  "Property": "CostGroup"
+                }
+              },
+              "queryRef": "CostElement.CostGroup",
+              "nativeQueryRef": "CostGroup"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CostElement"
+                    }
+                  },
+                  "Property": "CostElement"
+                }
+              },
+              "queryRef": "CostElement.CostElement",
+              "nativeQueryRef": "CostElement"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Break the variance down'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

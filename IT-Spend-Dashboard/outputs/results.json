@@ -1,0 +1,153 @@
+{
+  "total": {
+    "Actual": 858.4,
+    "Plan": 811.0,
+    "LE1": 809.4,
+    "LE2": 857.9,
+    "LE3": 867.0
+  },
+  "variance": [
+    47.5,
+    5.9
+  ],
+  "variance_real": [
+    -36.6,
+    -4.1,
+    895.0
+  ],
+  "area_real": {
+    "BU Support": {
+      "Actual": 252.5,
+      "Plan": 260.5,
+      "Variance": -8.0,
+      "Variance %": -3.1
+    },
+    "Enablement": {
+      "Actual": 42.1,
+      "Plan": 47.5,
+      "Variance": -5.5,
+      "Variance %": -11.5
+    },
+    "Functional": {
+      "Actual": 265.7,
+      "Plan": 293.4,
+      "Variance": -27.7,
+      "Variance %": -9.4
+    },
+    "Governance": {
+      "Actual": 48.2,
+      "Plan": 51.8,
+      "Variance": -3.6,
+      "Variance %": -6.9
+    },
+    "Infrastructure": {
+      "Actual": 249.9,
+      "Plan": 241.8,
+      "Variance": 8.1,
+      "Variance %": 3.4
+    }
+  },
+  "area_reported": {
+    "BU Support": {
+      "Actual": 252.5,
+      "Plan": 259.0,
+      "Variance": -6.5,
+      "Variance %": -2.5
+    },
+    "Enablement": {
+      "Actual": 42.1,
+      "Plan": 42.9,
+      "Variance": -0.8,
+      "Variance %": -1.8
+    },
+    "Functional": {
+      "Actual": 265.7,
+      "Plan": 290.2,
+      "Variance": -24.5,
+      "Variance %": -8.4
+    },
+    "Governance": {
+      "Actual": 48.2,
+      "Plan": 50.0,
+      "Variance": -1.8,
+      "Variance %": -3.7
+    },
+    "Infrastructure": {
+      "Actual": 249.9,
+      "Plan": 168.9,
+      "Variance": 81.1,
+      "Variance %": 48.0
+    }
+  },
+  "december_real": {
+    "Actual": 93.9,
+    "Plan": 72.1,
+    "Variance": 21.8,
+    "Variance %": 30.3
+  },
+  "overspend": {
+    "sub_areas_over": 16,
+    "of": 38,
+    "total": 30.3,
+    "top3_share": 63.8,
+    "top3": {
+      "Networking": 9.2,
+      "Productivity": 7.7,
+      "SSO": 2.5
+    }
+  },
+  "forecast": [
+    {
+      "Forecast": "Plan",
+      "Months already known": 0,
+      "Full-year error %": -5.5,
+      "Average error % in predicted months": 16.7,
+      "December error %": -23.3
+    },
+    {
+      "Forecast": "LE1",
+      "Months already known": 3,
+      "Full-year error %": -5.7,
+      "Average error % in predicted months": 15.5,
+      "December error %": -16.6
+    },
+    {
+      "Forecast": "LE3",
+      "Months already known": 6,
+      "Full-year error %": 1.0,
+      "Average error % in predicted months": 18.5,
+      "December error %": -21.3
+    },
+    {
+      "Forecast": "LE2",
+      "Months already known": 9,
+      "Full-year error %": -0.1,
+      "Average error % in predicted months": 16.6,
+      "December error %": -16.6
+    }
+  ],
+  "vp": {
+    "n": 58,
+    "over_50k": 30,
+    "no_plan": 8,
+    "transfer": {
+      "Brian Jinx": 17.7,
+      "Clark Kent": 2.1,
+      "Jim Wheeler": -125.3,
+      "Sara Berg": 105.4
+    },
+    "over_50k_clean": 26
+  },
+  "vp_top_under": {
+    "Jim Biggs": -21.1,
+    "Lucilla Johnson": -7.8,
+    "June Beck": -7.2
+  },
+  "vp_top_over": {
+    "Nora Jones": 3.0,
+    "Michael Di Maggio": 4.2,
+    "John Clark": 4.3,
+    "Sandra Levi": 6.5,
+    "Josh Smith": 6.6
+  }
+}

@@ -1,0 +1,797 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "kind": "m",
+        "description": "Where the CSV files are read from. Point it at another address if you move the data.",
+        "lineageTag": "6ee0253a-ff3e-5dd6-aec7-098ff8341b1a",
+        "expression": "\"https://raw.githubusercontent.com/tapatiroy2718/IT-Spend-Dashboard/main/data_model/\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "name": "Fact",
+        "lineageTag": "6628a939-53c4-5499-bbc5-c6a44e2421d7",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "lineageTag": "4cd87812-0cac-5ac2-845c-b3595b77c4fc",
+            "formatString": "yyyy-mm-dd",
+            "isHidden": true
+          },
+          {
+            "name": "DepartmentID",
+            "dataType": "int64",
+            "sourceColumn": "DepartmentID",
+            "summarizeBy": "none",
+            "lineageTag": "c777d3a2-722b-5034-b2c2-d6b8d458fe91",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "CostElementID",
+            "dataType": "int64",
+            "sourceColumn": "CostElementID",
+            "summarizeBy": "none",
+            "lineageTag": "c2b142e7-716f-5a38-9c1d-e1f60ce685aa",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "CountryID",
+            "dataType": "int64",
+            "sourceColumn": "CountryID",
+            "summarizeBy": "none",
+            "lineageTag": "c2ca7633-f258-53b5-9464-369d4239ec3b",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "BusinessAreaID",
+            "dataType": "int64",
+            "sourceColumn": "BusinessAreaID",
+            "summarizeBy": "none",
+            "lineageTag": "823de8b6-5a70-5abc-b1a8-36ccdfa15858",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "ITSubAreaID",
+            "dataType": "int64",
+            "sourceColumn": "ITSubAreaID",
+            "summarizeBy": "none",
+            "lineageTag": "d63daa26-8b42-562a-be9f-8bf32a3bef12",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "ScenarioID",
+            "dataType": "int64",
+            "sourceColumn": "ScenarioID",
+            "summarizeBy": "none",
+            "lineageTag": "5d69f87a-4bfd-559e-9477-6e20622c00d1",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "Value",
+            "dataType": "double",
+            "sourceColumn": "Value",
+            "summarizeBy": "none",
+            "lineageTag": "8a190378-503c-572f-a34e-20e202a4dbeb",
+            "formatString": "#,0.00",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Fact",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Web.Contents(DataFolder & \"Fact.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Kept = Table.SelectColumns(Headers, {\"Date\", \"DepartmentID\", \"CostElementID\", \"CountryID\", \"BusinessAreaID\", \"ITSubAreaID\", \"ScenarioID\", \"Value\"}),",
+                "    Typed = Table.TransformColumnTypes(Kept, {{\"Date\", type date}, {\"DepartmentID\", Int64.Type}, {\"CostElementID\", Int64.Type}, {\"CountryID\", Int64.Type}, {\"BusinessAreaID\", Int64.Type}, {\"ITSubAreaID\", Int64.Type}, {\"ScenarioID\", Int64.Type}, {\"Value\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Date",
+        "lineageTag": "55d947ad-3db3-59ac-b044-93efafee8c03",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "lineageTag": "b025da96-96e6-53f7-935e-6963750ab3a8",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "summarizeBy": "none",
+            "lineageTag": "cb1eab50-6047-5045-bbf8-cfdfc6d44310",
+            "formatString": "0"
+          },
+          {
+            "name": "MonthNo",
+            "dataType": "int64",
+            "sourceColumn": "MonthNo",
+            "summarizeBy": "none",
+            "lineageTag": "a3f55be1-0456-5558-ac34-98e71dc14a15",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "summarizeBy": "none",
+            "lineageTag": "97061fd0-9222-5419-86c2-da71f749a515",
+            "sortByColumn": "MonthNo"
+          },
+          {
+            "name": "Quarter",
+            "dataType": "string",
+            "sourceColumn": "Quarter",
+            "summarizeBy": "none",
+            "lineageTag": "1f5aaff8-7910-551f-8862-88eef60dab35"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Date",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Web.Contents(DataFolder & \"Date.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Kept = Table.SelectColumns(Headers, {\"Date\", \"Year\", \"MonthNo\", \"Month\", \"Quarter\"}),",
+                "    Typed = Table.TransformColumnTypes(Kept, {{\"Date\", type date}, {\"Year\", Int64.Type}, {\"MonthNo\", Int64.Type}, {\"Month\", type text}, {\"Quarter\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Department",
+        "lineageTag": "681363e6-eed8-5c92-a5f9-fdc952d81288",
+        "columns": [
+          {
+            "name": "DepartmentID",
+            "dataType": "int64",
+            "sourceColumn": "DepartmentID",
+            "summarizeBy": "none",
+            "lineageTag": "87475350-249f-50dc-b9bf-39dddcb7dd16",
+            "formatString": "0"
+          },
+          {
+            "name": "VP",
+            "dataType": "string",
+            "sourceColumn": "VP",
+            "summarizeBy": "none",
+            "lineageTag": "6996a800-9870-5919-8a7d-dcbdc14fcbbd"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Department",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Web.Contents(DataFolder & \"Department.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Kept = Table.SelectColumns(Headers, {\"DepartmentID\", \"VP\"}),",
+                "    Typed = Table.TransformColumnTypes(Kept, {{\"DepartmentID\", Int64.Type}, {\"VP\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "CostElement",
+        "lineageTag": "a43e4216-e02f-5241-9223-368f9a000e88",
+        "columns": [
+          {
+            "name": "CostElement",
+            "dataType": "string",
+            "sourceColumn": "CostElement",
+            "summarizeBy": "none",
+            "lineageTag": "bf1029f9-6fa9-5531-aa3d-f0a3da007e1f"
+          },
+          {
+            "name": "CostGroup",
+            "dataType": "string",
+            "sourceColumn": "CostGroup",
+            "summarizeBy": "none",
+            "lineageTag": "ae77cce8-dd7c-58f0-b95f-a8b7bb96d5dd"
+          },
+          {
+            "name": "CostSubGroup",
+            "dataType": "string",
+            "sourceColumn": "CostSubGroup",
+            "summarizeBy": "none",
+            "lineageTag": "af668253-ee3c-5edf-a2d1-43e1a49cd71a"
+          },
+          {
+            "name": "CostElementID",
+            "dataType": "int64",
+            "sourceColumn": "CostElementID",
+            "summarizeBy": "none",
+            "lineageTag": "f601f549-81bb-52f4-9890-a88d7089d910",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "LineType",
+            "dataType": "string",
+            "sourceColumn": "LineType",
+            "summarizeBy": "none",
+            "lineageTag": "0742e770-0f31-5fca-a3d3-fddb10da7a68"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "CostElement",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Web.Contents(DataFolder & \"CostElement.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Kept = Table.SelectColumns(Headers, {\"CostElement\", \"CostGroup\", \"CostSubGroup\", \"CostElementID\", \"LineType\"}),",
+                "    Typed = Table.TransformColumnTypes(Kept, {{\"CostElement\", type text}, {\"CostGroup\", type text}, {\"CostSubGroup\", type text}, {\"CostElementID\", Int64.Type}, {\"LineType\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Country",
+        "lineageTag": "252b66e3-4d3a-5aaf-aa19-f6624a65f595",
+        "columns": [
+          {
+            "name": "Region",
+            "dataType": "string",
+            "sourceColumn": "Region",
+            "summarizeBy": "none",
+            "lineageTag": "cf76f9e0-4de4-5300-b7db-a5bdcc87e9a0"
+          },
+          {
+            "name": "Country",
+            "dataType": "string",
+            "sourceColumn": "Country",
+            "summarizeBy": "none",
+            "lineageTag": "a80396d4-8762-5919-9a07-7de7133321ba"
+          },
+          {
+            "name": "CountryID",
+            "dataType": "int64",
+            "sourceColumn": "CountryID",
+            "summarizeBy": "none",
+            "lineageTag": "e1b7758a-ac6d-578f-b96a-fa185434c1ab",
+            "formatString": "0",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Country",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Web.Contents(DataFolder & \"Country.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Kept = Table.SelectColumns(Headers, {\"Region\", \"Country\", \"CountryID\"}),",
+                "    Typed = Table.TransformColumnTypes(Kept, {{\"Region\", type text}, {\"Country\", type text}, {\"CountryID\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "BusinessArea",
+        "lineageTag": "6ef1fed5-05ae-511d-ac42-f238579dc289",
+        "columns": [
+          {
+            "name": "BusinessArea",
+            "dataType": "string",
+            "sourceColumn": "BusinessArea",
+            "summarizeBy": "none",
+            "lineageTag": "36aa8866-1b85-5af1-b060-cc7d19eb6179"
+          },
+          {
+            "name": "BusinessAreaID",
+            "dataType": "int64",
+            "sourceColumn": "BusinessAreaID",
+            "summarizeBy": "none",
+            "lineageTag": "44423413-8423-526d-8808-c5182d500101",
+            "formatString": "0",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "BusinessArea",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Web.Contents(DataFolder & \"BusinessArea.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Kept = Table.SelectColumns(Headers, {\"BusinessArea\", \"BusinessAreaID\"}),",
+                "    Typed = Table.TransformColumnTypes(Kept, {{\"BusinessArea\", type text}, {\"BusinessAreaID\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "ITArea",
+        "lineageTag": "37b779cd-9251-523d-852d-8018b688990f",
+        "columns": [
+          {
+            "name": "ITArea",
+            "dataType": "string",
+            "sourceColumn": "ITArea",
+            "summarizeBy": "none",
+            "lineageTag": "d7d15fef-1575-56af-b46d-853634a4af69"
+          },
+          {
+            "name": "ITSubArea",
+            "dataType": "string",
+            "sourceColumn": "ITSubArea",
+            "summarizeBy": "none",
+            "lineageTag": "2eb2a8d2-3a02-58a4-b681-fe8192466d25"
+          },
+          {
+            "name": "ITSubAreaID",
+            "dataType": "int64",
+            "sourceColumn": "ITSubAreaID",
+            "summarizeBy": "none",
+            "lineageTag": "e9c7eedb-7e01-5ace-918c-12355c485f5a",
+            "formatString": "0",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "ITArea",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Web.Contents(DataFolder & \"ITArea.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Kept = Table.SelectColumns(Headers, {\"ITArea\", \"ITSubArea\", \"ITSubAreaID\"}),",
+                "    Typed = Table.TransformColumnTypes(Kept, {{\"ITArea\", type text}, {\"ITSubArea\", type text}, {\"ITSubAreaID\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Scenario",
+        "lineageTag": "7d661c90-5aa7-5224-9326-06315d244a68",
+        "columns": [
+          {
+            "name": "Scenario",
+            "dataType": "string",
+            "sourceColumn": "Scenario",
+            "summarizeBy": "none",
+            "lineageTag": "b0b96d7b-6126-5fc4-9549-c803dd3768a8"
+          },
+          {
+            "name": "ScenarioID",
+            "dataType": "int64",
+            "sourceColumn": "ScenarioID",
+            "summarizeBy": "none",
+            "lineageTag": "912e58a1-b608-532c-bdef-01a73299de0d",
+            "formatString": "0",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Scenario",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Web.Contents(DataFolder & \"Scenario.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Kept = Table.SelectColumns(Headers, {\"Scenario\", \"ScenarioID\"}),",
+                "    Typed = Table.TransformColumnTypes(Kept, {{\"Scenario\", type text}, {\"ScenarioID\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Measures",
+        "lineageTag": "11780fd7-18dd-56af-97c2-e701ed4b4513",
+        "columns": [
+          {
+            "name": "Column",
+            "dataType": "string",
+            "sourceColumn": "Column",
+            "isHidden": true,
+            "summarizeBy": "none",
+            "lineageTag": "f7cf245f-3f1e-5d52-aed6-4a7aaf6be540"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Measures",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [Column = text], {})",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Actual",
+            "expression": "CALCULATE(SUM(Fact[Value]), Scenario[Scenario] = \"Actual\")",
+            "formatString": "\\$#,0.0,,\"M\"",
+            "displayFolder": "1 Base",
+            "description": "Actual spend. Always filters one scenario, because adding scenarios together is meaningless.",
+            "lineageTag": "c6007622-5b40-50f1-bdbe-734dad9f5c08"
+          },
+          {
+            "name": "Plan",
+            "expression": "CALCULATE(SUM(Fact[Value]), Scenario[Scenario] = \"Plan\")",
+            "formatString": "\\$#,0.0,,\"M\"",
+            "displayFolder": "1 Base",
+            "description": "Plan spend. Always filters one scenario, because adding scenarios together is meaningless.",
+            "lineageTag": "abf67961-c8e3-54c6-93a1-4bcd8826192a"
+          },
+          {
+            "name": "LE1",
+            "expression": "CALCULATE(SUM(Fact[Value]), Scenario[Scenario] = \"LE1\")",
+            "formatString": "\\$#,0.0,,\"M\"",
+            "displayFolder": "1 Base",
+            "description": "LE1 spend. Always filters one scenario, because adding scenarios together is meaningless.",
+            "lineageTag": "cb8a6dfc-1053-5615-85bb-2c2c17db95e3"
+          },
+          {
+            "name": "LE2",
+            "expression": "CALCULATE(SUM(Fact[Value]), Scenario[Scenario] = \"LE2\")",
+            "formatString": "\\$#,0.0,,\"M\"",
+            "displayFolder": "1 Base",
+            "description": "LE2 spend. Always filters one scenario, because adding scenarios together is meaningless.",
+            "lineageTag": "5bd1dd3d-5903-54e1-ab5f-3a9b055aeb52"
+          },
+          {
+            "name": "LE3",
+            "expression": "CALCULATE(SUM(Fact[Value]), Scenario[Scenario] = \"LE3\")",
+            "formatString": "\\$#,0.0,,\"M\"",
+            "displayFolder": "1 Base",
+            "description": "LE3 spend. Always filters one scenario, because adding scenarios together is meaningless.",
+            "lineageTag": "69481c30-df69-5398-b0ad-51201900e58f"
+          },
+          {
+            "name": "Variance",
+            "expression": "[Actual] - [Plan]",
+            "formatString": "+\\$#,0.0,,\"M\";-\\$#,0.0,,\"M\";\\$0.0\"M\"",
+            "displayFolder": "2 As reported",
+            "description": "Actual minus plan, as reported.",
+            "lineageTag": "cc391aee-cb4a-5bb8-accc-983d0c5ac7ac"
+          },
+          {
+            "name": "Variance %",
+            "expression": "DIVIDE([Variance], [Plan])",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "2 As reported",
+            "description": "Variance as a share of plan, as reported.",
+            "lineageTag": "4eb40dfd-ef2c-5ee1-98c1-9606e4950153"
+          },
+          {
+            "name": "Actual (real lines)",
+            "expression": "CALCULATE([Actual], KEEPFILTERS(CostElement[LineType] <> \"Placeholder\"))",
+            "formatString": "\\$#,0.0,,\"M\"",
+            "displayFolder": "3 Real cost lines",
+            "description": "Actual without the Administrative placeholder.",
+            "lineageTag": "847ad1e4-c907-50e3-9200-72038645682a"
+          },
+          {
+            "name": "Plan (real lines)",
+            "expression": "CALCULATE([Plan], KEEPFILTERS(CostElement[LineType] <> \"Placeholder\"))",
+            "formatString": "\\$#,0.0,,\"M\"",
+            "displayFolder": "3 Real cost lines",
+            "description": "Plan without the -$84.0M Administrative placeholder.",
+            "lineageTag": "30585eab-0435-5d67-ba06-c7b05a622c12"
+          },
+          {
+            "name": "Variance (real lines)",
+            "expression": "[Actual (real lines)] - [Plan (real lines)]",
+            "formatString": "+\\$#,0.0,,\"M\";-\\$#,0.0,,\"M\";\\$0.0\"M\"",
+            "displayFolder": "3 Real cost lines",
+            "description": "Variance once the placeholder is removed.",
+            "lineageTag": "135dd210-4dcf-5a25-b5c4-0016b73302a9"
+          },
+          {
+            "name": "Variance % (real lines)",
+            "expression": "DIVIDE([Variance (real lines)], [Plan (real lines)])",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "3 Real cost lines",
+            "description": "Variance % once the placeholder is removed.",
+            "lineageTag": "19c2e468-deea-5e54-be02-50a71f06c8e5"
+          },
+          {
+            "name": "Placeholder in plan",
+            "expression": "[Plan] - [Plan (real lines)]",
+            "formatString": "+\\$#,0.0,,\"M\";-\\$#,0.0,,\"M\";\\$0.0\"M\"",
+            "displayFolder": "3 Real cost lines",
+            "description": "The part of the plan with no actuals behind it.",
+            "lineageTag": "f8dcf564-ea83-5e2c-8fe3-83977ebf3584"
+          },
+          {
+            "name": "Variance (no transfer)",
+            "expression": "CALCULATE([Variance (real lines)], KEEPFILTERS(CostElement[LineType] <> \"Internal transfer\"))",
+            "formatString": "+\\$#,0.0,,\"M\";-\\$#,0.0,,\"M\";\\$0.0\"M\"",
+            "displayFolder": "4 Accountability",
+            "description": "Variance without the placeholder and without the internal transfer that nets to zero.",
+            "lineageTag": "97678b0f-6bdf-511b-8572-f45da1bf6ae5"
+          },
+          {
+            "name": "Internal transfer",
+            "expression": "CALCULATE([Actual], KEEPFILTERS(CostElement[LineType] = \"Internal transfer\"))",
+            "formatString": "+\\$#,0.0,,\"M\";-\\$#,0.0,,\"M\";\\$0.0\"M\"",
+            "displayFolder": "4 Accountability",
+            "description": "Cost moved between VPs. Nets to zero in total.",
+            "lineageTag": "7b6b53e3-49b5-5f05-a18e-68d3596fe7e2"
+          },
+          {
+            "name": "VPs over plan",
+            "expression": "COUNTROWS(FILTER(VALUES(Department[VP]), [Variance (no transfer)] > 50000))",
+            "formatString": "0",
+            "displayFolder": "4 Accountability",
+            "description": "VPs more than $50k over plan, without transfer or placeholder.",
+            "lineageTag": "07a2c7e0-1961-50ff-a434-828f7a4968e5"
+          },
+          {
+            "name": "VPs with no plan",
+            "expression": "COUNTROWS(FILTER(VALUES(Department[VP]), ABS([Plan] + 0) < 0.005 && ABS([Actual]) > 50))",
+            "formatString": "0",
+            "displayFolder": "4 Accountability",
+            "description": "VPs that spent money without a plan.",
+            "lineageTag": "e15887da-d8bc-5c2e-9fc1-a72e3366fa86"
+          },
+          {
+            "name": "Over or under",
+            "expression": "IF(ISBLANK([Variance (real lines)]), BLANK(), IF([Variance (real lines)] > 0, \"Over\", \"Under\"))",
+            "formatString": "",
+            "displayFolder": "4 Accountability",
+            "description": "Text flag for tables.",
+            "lineageTag": "f22b863a-4d8e-50b2-9728-110c3b3a348d"
+          },
+          {
+            "name": "Actual YTD",
+            "expression": "CALCULATE([Actual], FILTER(ALL('Date'), 'Date'[Year] = MAX('Date'[Year]) && 'Date'[Date] <= MAX('Date'[Date])))",
+            "formatString": "\\$#,0.0,,\"M\"",
+            "displayFolder": "5 Time",
+            "description": "Actual from January to the selected month.",
+            "lineageTag": "3dd7132f-46b8-5eca-9d2f-59f2994e2f2e"
+          },
+          {
+            "name": "Plan YTD",
+            "expression": "CALCULATE([Plan], FILTER(ALL('Date'), 'Date'[Year] = MAX('Date'[Year]) && 'Date'[Date] <= MAX('Date'[Date])))",
+            "formatString": "\\$#,0.0,,\"M\"",
+            "displayFolder": "5 Time",
+            "description": "Plan from January to the selected month.",
+            "lineageTag": "1a805040-90f6-5706-90a7-aebde565dc2d"
+          },
+          {
+            "name": "LE1 (real lines)",
+            "expression": "CALCULATE([LE1], KEEPFILTERS(CostElement[LineType] <> \"Placeholder\"))",
+            "formatString": "\\$#,0.0,,\"M\"",
+            "displayFolder": "6 Forecast",
+            "description": "LE1 without the placeholder.",
+            "lineageTag": "f37b535e-2e31-5e41-b6fc-dc8842238740"
+          },
+          {
+            "name": "LE1 full-year error %",
+            "expression": "DIVIDE([LE1] - [Actual], [Actual])",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "6 Forecast",
+            "description": "Error of the whole-year total. Flattering, because 3 months were already known.",
+            "lineageTag": "8547c9d2-82dc-5428-8337-2703e0f53358"
+          },
+          {
+            "name": "LE1 error % in predicted months",
+            "expression": [
+              "AVERAGEX(",
+              "    FILTER(CROSSJOIN(VALUES(ITArea[ITArea]), VALUES('Date'[MonthNo])), 'Date'[MonthNo] > 3),",
+              "    VAR a = [Actual (real lines)]",
+              "    RETURN DIVIDE(ABS([LE1 (real lines)] - a), ABS(a))",
+              ")"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "6 Forecast",
+            "description": "Average error by IT area and month, only for the months after month 3, which LE1 had to predict.",
+            "lineageTag": "e9847b0a-15c2-5b23-a9dc-6b6677325993"
+          },
+          {
+            "name": "LE2 (real lines)",
+            "expression": "CALCULATE([LE2], KEEPFILTERS(CostElement[LineType] <> \"Placeholder\"))",
+            "formatString": "\\$#,0.0,,\"M\"",
+            "displayFolder": "6 Forecast",
+            "description": "LE2 without the placeholder.",
+            "lineageTag": "e6f99cc9-79b9-563c-b65d-33f3560d2851"
+          },
+          {
+            "name": "LE2 full-year error %",
+            "expression": "DIVIDE([LE2] - [Actual], [Actual])",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "6 Forecast",
+            "description": "Error of the whole-year total. Flattering, because 9 months were already known.",
+            "lineageTag": "ae5a1cdf-0c5d-55f6-a9f9-af42e06bf04f"
+          },
+          {
+            "name": "LE2 error % in predicted months",
+            "expression": [
+              "AVERAGEX(",
+              "    FILTER(CROSSJOIN(VALUES(ITArea[ITArea]), VALUES('Date'[MonthNo])), 'Date'[MonthNo] > 9),",
+              "    VAR a = [Actual (real lines)]",
+              "    RETURN DIVIDE(ABS([LE2 (real lines)] - a), ABS(a))",
+              ")"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "6 Forecast",
+            "description": "Average error by IT area and month, only for the months after month 9, which LE2 had to predict.",
+            "lineageTag": "65b64832-0571-5872-9b0d-a4abfd59242f"
+          },
+          {
+            "name": "LE3 (real lines)",
+            "expression": "CALCULATE([LE3], KEEPFILTERS(CostElement[LineType] <> \"Placeholder\"))",
+            "formatString": "\\$#,0.0,,\"M\"",
+            "displayFolder": "6 Forecast",
+            "description": "LE3 without the placeholder.",
+            "lineageTag": "011f7c90-6539-50f2-9cd6-7c0940e94af6"
+          },
+          {
+            "name": "LE3 full-year error %",
+            "expression": "DIVIDE([LE3] - [Actual], [Actual])",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "6 Forecast",
+            "description": "Error of the whole-year total. Flattering, because 6 months were already known.",
+            "lineageTag": "788cfe14-79bc-592f-aeab-e6c1df9b9324"
+          },
+          {
+            "name": "LE3 error % in predicted months",
+            "expression": [
+              "AVERAGEX(",
+              "    FILTER(CROSSJOIN(VALUES(ITArea[ITArea]), VALUES('Date'[MonthNo])), 'Date'[MonthNo] > 6),",
+              "    VAR a = [Actual (real lines)]",
+              "    RETURN DIVIDE(ABS([LE3 (real lines)] - a), ABS(a))",
+              ")"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "6 Forecast",
+            "description": "Average error by IT area and month, only for the months after month 6, which LE3 had to predict.",
+            "lineageTag": "77adad39-4e30-5bee-a5d3-93ebfd253476"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "76984b04-2cc6-52f1-ada6-697c52b42376",
+        "fromTable": "Fact",
+        "fromColumn": "Date",
+        "toTable": "Date",
+        "toColumn": "Date"
+      },
+      {
+        "name": "e633224b-099b-5fbb-9047-f637d0d314f4",
+        "fromTable": "Fact",
+        "fromColumn": "DepartmentID",
+        "toTable": "Department",
+        "toColumn": "DepartmentID"
+      },
+      {
+        "name": "6a7b6075-fdf1-5ff1-be7e-dcbb344d4c03",
+        "fromTable": "Fact",
+        "fromColumn": "CostElementID",
+        "toTable": "CostElement",
+        "toColumn": "CostElementID"
+      },
+      {
+        "name": "0c4e7fad-1ec3-54b1-b3f9-ad7f772a5ec3",
+        "fromTable": "Fact",
+        "fromColumn": "CountryID",
+        "toTable": "Country",
+        "toColumn": "CountryID"
+      },
+      {
+        "name": "253594be-5ddf-5064-bcab-48511195fe8f",
+        "fromTable": "Fact",
+        "fromColumn": "BusinessAreaID",
+        "toTable": "BusinessArea",
+        "toColumn": "BusinessAreaID"
+      },
+      {
+        "name": "4a7efbdc-2496-57d2-9454-8c9249749767",
+        "fromTable": "Fact",
+        "fromColumn": "ITSubAreaID",
+        "toTable": "ITArea",
+        "toColumn": "ITSubAreaID"
+      },
+      {
+        "name": "4ca7f154-f468-5f63-bcb9-b0c873275bef",
+        "fromTable": "Fact",
+        "fromColumn": "ScenarioID",
+        "toTable": "Scenario",
+        "toColumn": "ScenarioID"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"DataFolder\", \"Fact\", \"Date\", \"Department\", \"CostElement\", \"Country\", \"BusinessArea\", \"ITArea\", \"Scenario\", \"Measures\"]"
+      }
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "42620b751faf8219cc25",
+  "position": {
+    "x": 646,
+    "y": 462,
+    "width": 610,
+    "height": 220,
+    "z": 12000,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ITArea"
+                    }
+                  },
+                  "Property": "ITArea"
+                }
+              },
+              "queryRef": "ITArea.ITArea",
+              "nativeQueryRef": "ITArea"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "LE1 error % in predicted months"
+                }
+              },
+              "queryRef": "Measures.LE1 error % in predicted months",
+              "nativeQueryRef": "LE1 error % in predicted months"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "LE3 error % in predicted months"
+                }
+              },
+              "queryRef": "Measures.LE3 error % in predicted months",
+              "nativeQueryRef": "LE3 error % in predicted months"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "LE2 error % in predicted months"
+                }
+              },
+              "queryRef": "Measures.LE2 error % in predicted months",
+              "nativeQueryRef": "LE2 error % in predicted months"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Error in predicted months by IT area'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

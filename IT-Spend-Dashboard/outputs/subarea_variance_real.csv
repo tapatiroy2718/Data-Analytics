@@ -1,0 +1,39 @@
+ITArea,ITSubArea,Variance $M
+Infrastructure,Networking,9.16
+Infrastructure,Productivity,7.68
+Infrastructure,SSO,2.47
+Infrastructure,Core Infrastructure,2.27
+Enablement,Innovation,2.02
+Enablement,EIM,1.98
+BU Support,Distribution,1.27
+BU Support,Core,0.98
+BU Support,Emerging,0.84
+Governance,Administration,0.61
+BU Support,Production,0.55
+Governance,Security & Risk Management,0.19
+Enablement,Data Management,0.12
+Enablement,Business Intelligence,0.08
+Governance,Other,0.02
+Infrastructure,Licensing,0.0
+Enablement,Enterprise Capabilities,-0.14
+Governance,Vendor Management,-0.2
+Governance,Architecture,-0.21
+Governance,Portfolio Management,-0.61
+Enablement,Six Sigma,-0.66
+BU Support,Planning,-0.72
+Governance,Quality & Compliance,-0.72
+Infrastructure,Help Desk,-0.99
+Governance,GRC,-1.04
+Enablement,Portals,-1.14
+BU Support,R&D,-1.36
+Governance,Process Management,-1.65
+Functional,R1,-1.77
+Functional,R5,-1.89
+Enablement,Mobility,-2.7
+Infrastructure,Hosting,-3.3
+BU Support,Manufacturing,-3.92
+Enablement,Document Management,-5.02
+BU Support,Development,-5.64
+Infrastructure,Data Centers,-9.18
+Functional,R2,-11.3
+Functional,R3,-12.71

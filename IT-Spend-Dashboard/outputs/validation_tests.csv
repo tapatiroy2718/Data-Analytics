@@ -1,0 +1,8 @@
+Test,Result
+Actual = $858.4M and equals the raw file,PASS
+Plan = $811.0M and equals the raw file,PASS
+IT areas add up to the total,PASS
+"Placeholder = -$84.0M, all in the plan",PASS
+Adding all scenarios gives a meaningless $4.2B,PASS
+December year-to-date equals the full year,PASS
+No blanks in the flat table,PASS
